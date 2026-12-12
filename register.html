@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="靈感方塊－每天輕鬆動動腦，讓反應力與專注力持續進步。">
+  <title>會員註冊｜靈感方塊</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="靈感方塊首頁">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span>
+    </a>
+    <button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html" ><img class="nav-icon" src="assets/icons/nav/home.svg" alt="">首頁</a>
+      <a href="games.html" ><img class="nav-icon" src="assets/icons/nav/game-console.svg" alt="">遊戲區</a>
+      <a href="records.html" data-member-only="records"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">成績紀錄</a>
+      <a href="articles.html" ><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">相關文章</a>
+      <a href="message.html" ><img class="nav-icon" src="assets/icons/nav/blackboard.svg" alt="">留言板</a>
+      <a href="ranking.html" ><img class="nav-icon" src="assets/icons/nav/trophy.svg" alt="">反應排行</a><a href="faq.html"><img class="nav-icon" src="assets/icons/nav/question-circle.svg" alt="">常見問題</a>
+    </nav>
+    <div class="header-right" data-auth-area><a class="time-label" href="#time-info" data-time-trigger>◷ 使用時間 15 分鐘</a><a class="btn btn-small btn-yellow" href="login.html">會員登入</a><a class="btn btn-small btn-guest" href="games.html" data-guest-entry>訪客登入</a></div>
+  </div>
+</header>
+
+<main class="auth-main register-main"><section class="auth-card register-card"><span class="eyebrow">JOIN OUR HAPPY CLUB</span><h1>會員註冊</h1><p>建立帳號，記錄每一次的小小進步。</p>
+  <form id="register-form">
+  <label>會員帳號*
+    <div class="input-with-icon">
+        <img src="assets/icons/form/account.png" alt="會員帳號" class="input-icon">
+        <input name="username" type="text" placeholder="請輸入帳號" required>
+    </div>
+</label>
+<label>密碼*
+    <div class="input-with-icon">
+        
+        <img src="assets/icons/form/password-key.png" alt="密碼" class="input-icon">
+        <input name="password" type="password" placeholder="請輸入密碼（至少 8 碼，含數字及英文）" required>
+    </div>
+</label>
+
+<label>確認密碼*
+    <div class="input-with-icon">
+
+        <img src="assets/icons/form/confirm-lock.png" alt="確認密碼" class="input-icon">
+        <input name="confirmPassword" type="password" placeholder="請再次輸入密碼" required>
+    </div>
+</label>
+
+<label>暱稱*
+    <div class="input-with-icon">
+        
+        <img src="assets/icons/form/nickname-smile.png" alt="" class="input-icon">
+        <input name="nickname" type="text" placeholder="請輸入暱稱" required>
+    </div>
+</label>
+
+<label>電子郵件
+    <div class="input-with-icon">
+      
+        <img src="assets/icons/form/email.png" alt="" class="input-icon">
+        <input name="email" type="email" placeholder="請輸入 email">
+    </div>
+</label>
+
+  
+
+<div class="avatar-picker"><span class="avatar-picker-title">選擇你的頭像</span><div class="avatar-options">
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/grandma.png" checked><img src="assets/avatars/grandma.png" alt="奶奶頭像"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/grandpa-light.png"><img src="assets/avatars/grandpa-light.png" alt="爺爺頭像"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/grandpa-dark.png"><img src="assets/avatars/grandpa-dark.png" alt="叔叔頭像"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/characters/brain-blocks.webp"><img src="assets/characters/brain-blocks.webp" alt="大腦角色頭像"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/Component 1.png"><img src="assets/avatars/Component 1.png" alt="飯糰"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/Component 2.png"><img src="assets/avatars/Component 2.png" alt="餅乾"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/Component 3.png"><img src="assets/avatars/Component 3.png" alt="薑餅人"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_snowman.png"><img src="assets/avatars/fluent-emoji-flat_snowman.png" alt="雪人"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_santa-claus-light-skin-tone.png"><img src="assets/avatars/noto-v1_santa-claus-light-skin-tone.png" alt="聖誕老人"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_alien-monster.png"><img src="assets/avatars/noto-v1_alien-monster.png" alt="外星生物"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fxemoji_whale.png"><img src="assets/avatars/fxemoji_whale.png" alt="鯨魚"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_alien.png"><img src="assets/avatars/fluent-emoji-flat_alien.png" alt="外星人"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_bear.png"><img src="assets/avatars/fluent-emoji-flat_bear.png" alt="小熊"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/twemoji_dolphin.png"><img src="assets/avatars/twemoji_dolphin.png" alt="海豚"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_shark.png"><img src="assets/avatars/fluent-emoji-flat_shark.png" alt="鯊魚"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_wolf.png"><img src="assets/avatars/noto-v1_wolf.png" alt="狼"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_panda.png"><img src="assets/avatars/fluent-emoji-flat_panda.png" alt="胖達"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_koala.png"><img src="assets/avatars/fluent-emoji-flat_koala.png" alt="無尾熊"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_fox.png"><img src="assets/avatars/fluent-emoji-flat_fox.png" alt="狐狸"></label>
+
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_goat.png"><img src="assets/avatars/noto-v1_goat.png" alt="山羊"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/emojione_penguin.png"><img src="assets/avatars/emojione_penguin.png" alt="企鵝"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_owl.png"><img src="assets/avatars/noto-v1_owl.png" alt="貓頭鷹"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_baby-chick.png"><img src="assets/avatars/fluent-emoji-flat_baby-chick.png" alt="小雞"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto_cat-face.png"><img src="assets/avatars/noto_cat-face.png" alt="貓咪"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/twemoji_pig-face.png"><img src="assets/avatars/twemoji_pig-face.png" alt="小豬"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto_dog-face.png"><img src="assets/avatars/noto_dog-face.png" alt="小狗"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_chicken.png"><img src="assets/avatars/fluent-emoji-flat_chicken.png" alt="公雞"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/emojione_monkey-face.png"><img src="assets/avatars/emojione_monkey-face.png" alt="猴子"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_ram.png"><img src="assets/avatars/noto-v1_ram.png" alt="羊妹妹"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/emojione_horse-face.png"><img src="assets/avatars/emojione_horse-face.png" alt="馬兒"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_snake.png"><img src="assets/avatars/noto-v1_snake.png" alt="蛇蛇"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_dragon-face.png"><img src="assets/avatars/fluent-emoji-flat_dragon-face.png" alt="龍"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_rabbit-face.png"><img src="assets/avatars/fluent-emoji-flat_rabbit-face.png" alt="兔子"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto_tiger-face.png"><img src="assets/avatars/noto_tiger-face.png" alt="老虎"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/fluent-emoji-flat_cow-face.png"><img src="assets/avatars/fluent-emoji-flat_cow-face.png" alt="牛"></label>
+<label class="avatar-option"><input type="radio" name="avatar" value="assets/avatars/noto-v1_rat.png"><img src="assets/avatars/noto-v1_rat.png" alt="老鼠"></label>
+
+</div><label class="avatar-upload">或上傳自己的圖片<input id="avatar-upload" type="file" accept="image/*"></label><img id="avatar-preview" class="avatar-preview" src="assets/avatars/grandma.png" alt="目前選擇的頭像預覽"></div>
+<p id="register-notice" class="form-notice" role="status"></p><button class="btn btn-pink btn-full" type="submit">建立我的帳號</button><div class="auth-bottom">已經有帳號了？<a href="login.html">返回登入</a></div></form></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span></a>
+    <div class="footer-links"><a href="index.html">首頁</a><a href="games.html">遊戲區</a><a href="records.html" data-member-only="records">成績紀錄</a><a href="articles.html">相關文章</a><a href="message.html">留言板</a><a href="ranking.html">反應排行</a><a href="faq.html">常見問題</a></div>
+    <small>© 2026 靈感方塊　讓每天的練習都充滿樂趣</small>
+  </div>
+</footer>
+<a class="help-float" href="message.html" aria-label="問問題">?</a>
+<script src="script.js"></script>
+</body>
+</html>

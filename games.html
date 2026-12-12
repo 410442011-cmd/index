@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="靈感方塊遊戲區－選擇喜歡的關卡，輕鬆練習反應力與專注力。">
+  <title>遊戲區｜靈感方塊</title>
+  <link rel="stylesheet" href="style.css?v=20261210b">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="靈感方塊首頁">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span>
+    </a>
+    <button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="主導覽">
+      <a href="index.html"><img class="nav-icon" src="assets/icons/nav/home.svg" alt="">首頁</a>
+      <a href="games.html" class="active"><img class="nav-icon" src="assets/icons/nav/game-console.svg" alt="">遊戲區</a>
+      <a href="records.html" data-member-only="records"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">成績紀錄</a>
+      <a href="articles.html"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">相關文章</a>
+      <a href="message.html"><img class="nav-icon" src="assets/icons/nav/blackboard.svg" alt="">留言板</a>
+      <a href="ranking.html"><img class="nav-icon" src="assets/icons/nav/trophy.svg" alt="">反應排行</a><a href="faq.html"><img class="nav-icon" src="assets/icons/nav/question-circle.svg" alt="">常見問題</a>
+    </nav>
+    <div class="header-right" data-auth-area><a class="time-label" href="#time-info" data-time-trigger>◷ 使用時間 15 分鐘</a><a class="btn btn-small btn-yellow" href="login.html">會員登入</a><a class="btn btn-small btn-guest" href="games.html" data-guest-entry>訪客登入</a></div>
+  </div>
+</header>
+
+<main class="page-main games-page">
+  <section class="container games-heading">
+    <div class="games-heading-title"><span>✦</span><h1>選一個喜歡的遊戲開始吧！</h1><span>✦</span></div>
+    <p>從不同類型的小挑戰開始，依照自己的步調慢慢練習。</p>
+  </section>
+
+  <section class="container level-picker" aria-label="選擇遊戲關卡">
+    <button class="level-card level-one is-active" type="button" data-level="lv1" aria-pressed="true">
+      <span class="level-tag">LV 1</span><span class="level-art"><img src="assets/characters/brain-blocks.webp" alt="數字方塊關卡插圖"></span><span class="level-name">數字方塊 <b><img src="assets/icons/level-arrows/arrow-lv1.svg" alt=""></b></span>
+    </button>
+    <button class="level-card level-two" type="button" data-level="lv2" aria-pressed="false">
+      <span class="level-tag">LV 2</span><span class="level-art"><img src="assets/illustrations/feature-games.webp" alt="數字尋寶寶箱插圖"></span><span class="level-name">數字尋寶 <b><img src="assets/icons/level-arrows/arrow-lv2.svg" alt=""></b></span>
+    </button>
+    <button class="level-card level-three" type="button" data-level="lv3" aria-pressed="false">
+      <span class="level-tag">LV 3</span><span class="level-art"><img src="assets/game-levels/lv3-color-challenge.webp" alt="色彩挑戰關卡插圖"></span><span class="level-name">色彩挑戰 <b><img src="assets/icons/level-arrows/arrow-lv3.svg" alt=""></b></span>
+    </button>
+    <button class="level-card level-four" type="button" data-level="lv4" aria-pressed="false">
+      <span class="level-tag">LV 4</span><span class="level-art"><img src="assets/game-levels/lv4-number-reaction.webp" alt="數字反應關卡插圖"></span><span class="level-name">數字反應 <b><img src="assets/icons/level-arrows/arrow-lv4.svg" alt=""></b></span>
+    </button>
+    <button class="level-card level-five" type="button" data-level="lv5" aria-pressed="false">
+      <span class="level-tag">LV 5</span><span class="level-art"><img src="assets/game-levels/lv5-color-word.webp" alt="色字挑戰關卡插圖"></span><span class="level-name">色字挑戰 <b><img src="assets/icons/level-arrows/arrow-lv5.svg" alt=""></b></span>
+    </button>
+  </section>
+
+  <section class="container game-detail" id="game-detail" aria-live="polite">
+    <div class="game-detail-visual">
+      <div class="detail-image-frame"><img id="detail-image" src="assets/game-screens/lv1-number-blocks.webp" alt="數字方塊遊戲畫面"></div>
+      <span class="image-note" id="image-note">LV1 關卡圖片</span>
+    </div>
+    <div class="game-detail-copy">
+      <div class="detail-title-row"><span class="detail-level" id="detail-level">LV.1 入門</span><span class="gamepad-mark" aria-hidden="true">🎮</span></div>
+      <h2 id="detail-title">數字方塊遊戲說明</h2>
+      <p class="detail-intro" id="detail-intro">依照數字順序點擊方塊，從簡單的觀察開始，練習專注力與反應速度。</p>
+      <ul class="instruction-list" id="instruction-list">
+        <li>提供四種尺寸：2×2、3×3、4×4、5×5。</li>
+        <li>數字會隨機排列。</li>
+        <li>從數字 1 開始，依序點擊。</li>
+        <li>完成最後一個數字即為過關。</li>
+      </ul>
+      <div class="detail-actions"><button class="btn btn-pink" id="start-game" type="button">點擊開始 →</button><span class="detail-hint">準備好了嗎？我們慢慢來！</span></div>
+    </div>
+  </section>
+
+  <section class="container game-screen" id="game-screen" hidden aria-live="polite">
+    <div class="game-screen-heading"><div><span class="eyebrow">NOW PLAYING</span><h2 id="screen-title">數字方塊｜遊戲中</h2><p>每一題都要按對答案才會進入下一題，成績以「反應時間」計算，數字越小越快。</p></div><span class="screen-level" id="screen-level">LV.1</span></div>
+    <div class="game-hud" aria-label="目前成績">
+      <div><small>進度</small><b id="hud-progress">0 / 0</b></div>
+      <div><small>上一次反應</small><b id="hud-last">—</b></div>
+      <div><small>平均反應</small><b id="hud-avg">—</b></div>
+    </div>
+    <div class="game-stage" id="game-stage"></div>
+    <div class="screen-actions" id="screen-actions" hidden><button class="btn btn-pink" id="replay-game" type="button">↻ 再玩一次</button><button class="btn btn-outline" id="back-to-level" type="button">返回關卡</button></div>
+  </section>
+
+  <section class="container ranking-preview" id="game-ranking" data-game="lv1">
+    <div class="ranking-art"><img src="assets/characters/grandma-trophy.webp" alt="阿嬤與大腦角色拿著獎盃"></div>
+    <div class="ranking-content">
+      <div class="ranking-title"><span>👑</span><h2>反應排行榜｜數字方塊</h2></div>
+      <div class="ranking-summary"><div><small>你的排名</small><strong class="gr-rank">—</strong></div><div><small>本次反應時間</small><strong class="gr-time">—</strong></div></div>
+      <div class="ranking-table-wrap"><table class="rank-table"><thead><tr><th>排名</th><th>玩家</th><th>反應時間</th><th>評級</th></tr></thead><tbody><tr><td>🥇</td><td>快樂阿嬤</td><td>612ms</td><td class="rate fast">超快</td></tr><tr><td>🥈</td><td>活力玩家</td><td>655ms</td><td class="rate fast">超快</td></tr><tr><td>🥉</td><td>我是阿北</td><td>703ms</td><td class="rate fast">超快</td></tr></tbody></table></div>
+      <a class="ranking-more" href="ranking.html#lb-1">查看完整排行榜 →</a>
+    </div>
+  </section>
+
+  <section class="container games-bottom-banner"><img src="assets/illustrations/feature-practice.webp" alt="開心的大腦角色"><div><h2>每一次挑戰，都是一次新的進步！</h2><a class="btn btn-pink" href="#game-detail">開始今日挑戰</a></div></section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span></a><div class="footer-links"><a href="index.html">首頁</a><a href="games.html">遊戲區</a><a href="records.html" data-member-only="records">成績紀錄</a><a href="articles.html">相關文章</a><a href="message.html">留言板</a><a href="ranking.html">反應排行</a><a href="faq.html">常見問題</a></div><small>© 2026 靈感方塊　讓每天的練習都充滿樂趣</small></div></footer>
+<a class="help-float" href="message.html" aria-label="問問題">?</a>
+<script src="script.js?v=20261210b"></script>
+<script src="game.js?v=20261210b"></script>
+</body>
+</html>

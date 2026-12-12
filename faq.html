@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="靈感方塊常見問題與聯絡詢問。">
+  <title>常見問題｜靈感方塊</title>
+  <link rel="stylesheet" href="style.css?v=20261210a">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="靈感方塊首頁"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span></a>
+    <button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="主導覽">
+      <a href="index.html"><img class="nav-icon" src="assets/icons/nav/home.svg" alt="">首頁</a>
+      <a href="games.html"><img class="nav-icon" src="assets/icons/nav/game-console.svg" alt="">遊戲區</a>
+      <a href="records.html" data-member-only="records"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">成績紀錄</a>
+      <a href="articles.html"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">相關文章</a>
+      <a href="ranking.html"><img class="nav-icon" src="assets/icons/nav/trophy.svg" alt="">反應排行</a>
+      <a href="message.html"><img class="nav-icon" src="assets/icons/nav/blackboard.svg" alt="">留言板</a>
+      <a href="faq.html" class="active"><img class="nav-icon" src="assets/icons/nav/question-circle.svg" alt="">常見問題</a>
+    </nav>
+    <div class="header-right" data-auth-area><a class="time-label" href="#time-info" data-time-trigger>◷ 使用時間 15 分鐘</a><a class="btn btn-small btn-yellow" href="login.html">會員登入</a><a class="btn btn-small btn-guest" href="games.html" data-guest-entry>訪客登入</a></div>
+  </div>
+</header>
+<main class="faq-page">
+  <section class="faq-hero container">
+    <div class="faq-hero-copy"><span class="eyebrow">HELP & SUPPORT</span><div class="faq-title-row"><img src="assets/icons/nav/question-circle.svg" alt=""><h1>常見問題</h1></div><p>找不到答案嗎？先看看大家常遇到的問題，或在下方留下你的問題。</p><a class="btn btn-pink" href="#ask-question">我要詢問 <b>→</b></a></div>
+    <div class="faq-hero-art"><div class="faq-soft-shape"></div><img class="faq-grandma" src="assets/characters/grandma-trophy.webp" alt="阿嬤拿著獎盃與大腦夥伴"><img class="faq-brain" src="assets/characters/brain-blocks.webp" alt="開心的粉紅大腦角色"><span class="faq-spark spark-one">✦</span><span class="faq-spark spark-two">★</span></div>
+  </section>
+  <section class="container faq-list-section">
+    <div class="section-heading"><span class="eyebrow">QUESTIONS & ANSWERS</span><h2>你可能想知道的事</h2><p>以下整理了使用靈感方塊時常見的問題。</p></div>
+    <div class="faq-table" aria-label="常見問題與解答">
+      <div class="faq-table-head"><span>Q　問題</span><span>A　解答</span></div>
+      <article class="faq-row" id="faq-records"><h3>成績紀錄包含什麼內容？</h3><div><ul><li>各項目反應平均時間</li><li>各項目排名</li><li>各項目反應時間走勢</li></ul></div></article>
+      <article class="faq-row" id="faq-training"><h3>有什麼訓練方法嗎？</h3><div><ul><li>每天練習 10–15 次。</li><li>練習專注力。</li><li>多注意顏色變化。</li><li>避免過度疲勞。</li></ul></div></article>
+      <article class="faq-row" id="faq-view-score"><h3>如何查看我的成績？</h3><div><p>會員登入後，點選「你好」，就可以進入成績紀錄畫面喔！</p></div></article>
+      <article class="faq-row" id="faq-accuracy"><h3>測試結果準確嗎？</h3><div><p>單次測試可能會有誤差，建議可以多玩幾次。</p></div></article>
+      <article class="faq-row" id="faq-impact"><h3>對生活有什麼影響？</h3><div><ul><li>遇到突發狀況能更快反應。</li><li>日常生活／工作效率可能會提升。</li></ul></div></article>
+      <article class="faq-row" id="faq-factors"><h3>有什麼因素會影響反應速度？</h3><div><ul><li>累的時候真的會比較慢。</li><li>手機或電腦太舊可能會有一點延遲。</li><li>房間太暗或太亮都會有影響。</li><li>心情緊張的時候也會比較差。</li></ul></div></article>
+    </div>
+  </section>
+  <section class="container ask-section" id="ask-question">
+    <div class="ask-intro"><span class="eyebrow">WE ARE HERE TO HELP</span><h2>還有其他問題嗎？</h2><p>把你遇到的問題告訴我們，我們會協助你釐清使用方式。</p><div class="ask-character"><img src="assets/characters/brain-blocks.webp" alt="粉紅大腦角色"></div></div>
+    <form class="ask-form" id="faq-form">
+      <label>怎麼稱呼你？<input name="name" type="text" placeholder="請輸入稱呼" required></label>
+      <label>電子郵件（選填）<input name="email" type="email" placeholder="方便回覆時留下 Email"></label>
+      <label>想詢問的內容<textarea name="question" rows="5" placeholder="請描述你遇到的問題……" required></textarea></label>
+      <button class="btn btn-pink" type="submit">送出問題 <b>→</b></button>
+      <p class="form-notice" id="faq-form-notice" role="status">目前為網站展示版，送出後會先保存在這台裝置的瀏覽器；尚未連接客服信箱。</p>
+    </form>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span></a><div class="footer-links"><a href="index.html">首頁</a><a href="games.html">遊戲區</a><a href="records.html" data-member-only="records">成績紀錄</a><a href="articles.html">相關文章</a><a href="message.html">留言板</a><a href="ranking.html">反應排行</a><a href="faq.html">常見問題</a></div><small>© 2026 靈感方塊　讓每天的練習都充滿樂趣</small></div></footer>
+<a class="help-float" href="#ask-question" aria-label="問問題"><img src="assets/icons/nav/question-circle.svg" alt=""></a>
+<script src="script.js?v=20261210a"></script>
+</body>
+</html>

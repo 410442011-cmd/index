@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <script>try{if(sessionStorage.getItem("linganRole")!=="member"){location.replace("login.html?needMember=1");}}catch(e){location.replace("login.html?needMember=1");}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="靈感方塊－查看個人反應時間、練習趨勢與各遊戲挑戰紀錄。">
+  <title>成績紀錄｜靈感方塊</title>
+  <link rel="stylesheet" href="style.css?v=20261210b">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="靈感方塊首頁">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span>
+    </a>
+    <button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html"><img class="nav-icon" src="assets/icons/nav/home.svg" alt="">首頁</a>
+      <a href="games.html"><img class="nav-icon" src="assets/icons/nav/game-console.svg" alt="">遊戲區</a>
+      <a href="records.html" class="active" data-member-only="records"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">成績紀錄</a>
+      <a href="articles.html"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">相關文章</a>
+      <a href="message.html"><img class="nav-icon" src="assets/icons/nav/blackboard.svg" alt="">留言板</a>
+      <a href="ranking.html"><img class="nav-icon" src="assets/icons/nav/trophy.svg" alt="">反應排行</a><a href="faq.html"><img class="nav-icon" src="assets/icons/nav/question-circle.svg" alt="">常見問題</a>
+    </nav>
+    <div class="header-right" data-auth-area><a class="time-label" href="#time-info" data-time-trigger>◷ 使用時間 15 分鐘</a><a class="btn btn-small btn-yellow" href="login.html">會員登入</a><a class="btn btn-small btn-guest" href="games.html" data-guest-entry>訪客登入</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="records-hero">
+    <div class="container records-hero-inner">
+      <div class="records-hero-copy">
+        <span class="eyebrow">MY PROGRESS &amp; ACHIEVEMENTS</span>
+        <h1>🌷 我的成績紀錄</h1>
+        <p>每一次練習都值得鼓勵！看看自己的反應變化，慢慢累積進步。</p>
+      </div>
+      <div class="records-hero-art">
+        <img src="assets/characters/grandma-trophy.webp" alt="開心的奶奶拿著獎盃，大腦夥伴一起慶祝">
+      </div>
+    </div>
+  </section>
+
+  <div class="container records-main">
+    <section class="records-section" aria-labelledby="stats-title">
+      <div class="records-section-title">
+        <div><h2 id="stats-title">🌟 我的挑戰成績</h2><p>用簡單的數字，記錄每天的小小進步</p></div>
+      </div>
+      <div class="records-stats">
+        <article class="records-stat">
+          <div class="records-stat-icon">⚡</div>
+          <div><small>最快反應時間</small><strong id="stat-best">—</strong><p>目前個人最佳紀錄</p></div>
+        </article>
+        <article class="records-stat">
+          <div class="records-stat-icon">🎮</div>
+          <div><small>總挑戰次數</small><strong id="stat-count">0<em>次</em></strong><p>持續練習，累積每次經驗</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="records-section" aria-labelledby="trend-title">
+      <div class="records-section-title">
+        <div><h2 id="trend-title">📈 反應時間趨勢</h2><p>每種遊戲分開看最近 7 次的反應時間，數字越小代表反應越快</p></div>
+      </div>
+      <div class="rt-grid" id="trend-grid"></div>
+      <p class="records-note">※ 每一題都要按對答案才會進入下一題，所以成績一律以「反應時間」（題目出現到按對答案的時間）計算，數字越小代表反應越快。成績存在這台裝置的瀏覽器裡（展示版，尚未連接會員資料庫）。</p>
+      <p class="records-tools">測試用：<button type="button" id="demo-load">載入示範成績</button><button type="button" id="demo-clear">清除我的成績</button></p>
+    </section>
+
+    <section class="records-section" aria-labelledby="games-title">
+      <div class="records-section-title">
+        <div><h2 id="games-title">🧩 五種遊戲個別成績</h2><p>每種遊戲分開紀錄，一律以「反應時間」評斷快慢（毫秒，數字越小越快）</p></div>
+      </div>
+      <div class="game-record-grid" id="game-cards"></div>
+    </section>
+
+        <section class="records-cta">
+      <h2>每一次練習，都是新的開始！</h2>
+      <p>不用急著和別人比較，今天比昨天更熟悉一點就很棒。</p>
+      <a class="btn btn-pink" href="games.html">開始今日挑戰　→</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span></a>
+    <div class="footer-links"><a href="index.html">首頁</a><a href="games.html">遊戲區</a><a href="records.html" data-member-only="records">成績紀錄</a><a href="articles.html">相關文章</a><a href="message.html">留言板</a><a href="ranking.html">反應排行</a><a href="faq.html">常見問題</a></div>
+    <small>© 2026 靈感方塊　讓每天的練習都充滿樂趣</small>
+  </div>
+</footer>
+<a class="help-float" href="message.html" aria-label="問問題">?</a>
+<script src="script.js?v=20261210b"></script>
+<script src="records.js?v=20261210b"></script>
+</body>
+</html>
