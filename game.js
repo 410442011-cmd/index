@@ -43,7 +43,25 @@
   }
 
   // ===== 流程：倒數 → 開始 → 結束 =====
-  function showScreen() { screenEl.hidden = false; screenEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  // 開始遊戲後，把遊戲畫面捲到視窗正中間（扣掉固定在上方的導覽列）。
+  // 遊戲內容是倒數後才長出來，所以開始後 8 秒內盤面變高時會再校正置中；使用者自己滑動時就不再干擾。
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let recenterUntil = 0;
+  function centerOnGame(behavior) {
+    const header = document.querySelector('.site-header');
+    const hh = header ? header.getBoundingClientRect().height : 0;
+    const avail = window.innerHeight - hh;
+    const sec = screenEl.getBoundingClientRect();
+    const st = stage.getBoundingClientRect();
+    const target = (sec.height <= avail - 16 || !st.height) ? sec : st;   // 整區放得下就置中整區，否則置中遊戲盤面
+    const top = target.height <= avail - 16
+      ? target.top + window.scrollY - hh - (avail - target.height) / 2
+      : target.top + window.scrollY - hh - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: behavior || (reduceMotion ? 'auto' : 'smooth') });
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => { if (Date.now() < recenterUntil) centerOnGame('auto'); }).observe(stage);
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { recenterUntil = 0; }, { passive: true }));
+  function showScreen() { screenEl.hidden = false; recenterUntil = Date.now() + 8000; centerOnGame(); }
   function hideScreen() { screenEl.hidden = true; }
   function cancelRun() { clearTimers(); run = null; stage.replaceChildren(); }
 

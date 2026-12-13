@@ -1,3 +1,12 @@
+// 訊息提示：type = 'success' | 'error' | 'info'（錯誤用 role="alert"，其餘用 role="status"）
+function setNotice(el, msg, type){
+  if(!el) return;
+  el.classList.remove('is-error','is-success','is-info');
+  if(msg && type) el.classList.add('is-'+type);
+  el.setAttribute('role', type==='error' ? 'alert' : 'status');
+  el.textContent = msg;
+}
+
 // 手機版導覽列
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav-links");
@@ -105,10 +114,10 @@ if (faqForm) {
       const entries = JSON.parse(localStorage.getItem("linganFaqQuestions") || "[]");
       entries.push(entry);
       localStorage.setItem("linganFaqQuestions", JSON.stringify(entries));
-      document.getElementById("faq-form-notice").textContent = "問題已保存在這台裝置的瀏覽器中。網站目前尚未連接客服信箱，因此不會自動寄出。";
+      setNotice(document.getElementById("faq-form-notice"), "問題已保存在這台裝置的瀏覽器中。網站目前尚未連接客服信箱，因此不會自動寄出。", "success");
       faqForm.reset();
     } catch (error) {
-      document.getElementById("faq-form-notice").textContent = "目前瀏覽器無法儲存問題，請稍後再試。";
+      setNotice(document.getElementById("faq-form-notice"), "目前瀏覽器無法儲存問題，請稍後再試。", "error");
     }
   });
 }
@@ -132,16 +141,16 @@ if (faqForm) {
   const loginForm=document.getElementById('login-form');
   if(loginForm){
     const notice=document.getElementById('login-notice');
-    if(new URLSearchParams(location.search).has('needMember')) notice.textContent='成績紀錄僅提供會員查看，請先登入會員帳號。';
+    if(new URLSearchParams(location.search).has('needMember')) setNotice(notice,'成績紀錄僅提供會員查看，請先登入會員帳號。','info');
     loginForm.addEventListener('submit',e=>{
       e.preventDefault();
       const u=document.getElementById('login-username').value.trim();
       const pw=document.getElementById('login-password').value;
       if(u==='123'&&pw==='123'){
         try{sessionStorage.setItem(roleKey,'member');sessionStorage.removeItem('linganGuestMode');}catch(err){}
-        notice.textContent='登入成功！即將前往首頁。';
+        setNotice(notice,'登入成功！即將前往首頁。','success');
         const nx=new URLSearchParams(location.search).get('next'); setTimeout(()=>location.href=(nx&&/^[\w-]+\.html$/.test(nx))?nx:'index.html',450);
-      }else{notice.textContent='帳號或密碼不正確，請使用測試帳號 123 / 123。';}
+      }else{setNotice(notice,'帳號或密碼不正確，請使用測試帳號 123 / 123。','error'); document.getElementById('login-password').focus();}
     });
   }
 })();
@@ -156,8 +165,10 @@ if (faqForm) {
   });
   document.getElementById('register-form')?.addEventListener('submit',e=>{
     e.preventDefault(); const f=e.currentTarget; const data=new FormData(f); const pass=data.get('password');
-    if(pass!==data.get('confirmPassword')){document.getElementById('register-notice').textContent='兩次輸入的密碼不一致，請重新確認。';return;}
-    document.getElementById('register-notice').textContent='註冊資料已完成示範驗證。正式會員資料尚未連接資料庫。';
+    const regNotice=document.getElementById('register-notice');
+    if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(String(pass||''))){setNotice(regNotice,'密碼需要至少 8 碼，而且要同時包含數字與英文字母。','error'); f.elements['password']?.focus(); return;}
+    if(pass!==data.get('confirmPassword')){setNotice(regNotice,'兩次輸入的密碼不一致，請重新確認。','error'); f.elements['confirmPassword']?.focus(); return;}
+    setNotice(regNotice,'註冊資料已完成示範驗證。正式會員資料尚未連接資料庫。','success');
   });
 })();
 
@@ -257,15 +268,15 @@ if (faqForm) {
     if(gate){ gate.hidden=ok; }
     if(input){ input.disabled=!ok; input.placeholder=ok?okPlaceholder:'請先登入，才能留言'; }
     if(send){ send.disabled=!ok; }
-    if(ok&&notice&&notice.dataset.gate){ notice.textContent=''; delete notice.dataset.gate; }
+    if(ok&&notice&&notice.dataset.gate){ setNotice(notice,''); delete notice.dataset.gate; }
   }
   document.getElementById('gate-guest')?.addEventListener('click',guestLogin);
   if(send&&input) send.addEventListener('click',()=>{
-    if(!loggedIn()){ if(notice){ notice.textContent='請先登入（會員或訪客），才能留言。'; notice.dataset.gate='1'; } return; }
+    if(!loggedIn()){ if(notice){ setNotice(notice,'請先登入（會員或訪客），才能留言。','error'); notice.dataset.gate='1'; } return; }
     const text=input.value.trim();
-    if(!text){ if(notice) notice.textContent='請先輸入想分享的內容。'; return; }
+    if(!text){ if(notice) setNotice(notice,'請先輸入想分享的內容。','error'); return; }
     data.unshift({id:uid(),name:me().name,avatar:me().avatar,time:'剛剛',text,likes:0,liked:false,replies:[]});
-    save(); render(); input.value=''; if(notice) notice.textContent='留言已送出！（展示版：只會保存在這台裝置的瀏覽器）';
+    save(); render(); input.value=''; if(notice) setNotice(notice,'留言已送出！（展示版：只會保存在這台裝置的瀏覽器）','success');
   });
   applyGate();
   addEventListener('pageshow',applyGate);      // 按「上一頁」回來時，也重新檢查登入狀態
@@ -310,8 +321,22 @@ if (faqForm) {
  paint(); setInterval(paint,1000);
  labels.forEach(link=>link.addEventListener('click',e=>{
   e.preventDefault(); const t=parts();
-  alert(`這次已使用 ${t.h?t.h+' 小時 ':''}${t.m} 分 ${t.s} 秒。建議每次休息一下，讓眼睛放鬆。`);
+  showTimeNotice(link,`這次已使用 ${t.h?t.h+' 小時 ':''}${t.m} 分 ${t.s} 秒。建議每次休息一下，讓眼睛放鬆。`);
  }));
+ // 頁內提示（取代會擋住畫面的 alert）：有「知道了」按鈕，也可按 Esc 或點旁邊關閉
+ function showTimeNotice(trigger,msg){
+  let box=document.getElementById('time-popover');
+  if(!box){
+   box=document.createElement('div'); box.id='time-popover'; box.className='time-popover'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','使用時間提醒');
+   box.innerHTML='<p></p><button class="btn btn-small btn-outline" type="button">知道了</button>';
+   (document.querySelector('.site-header')||document.body).appendChild(box);
+   const close=()=>{ box.hidden=true; if(box._trigger) box._trigger.focus(); };
+   box.querySelector('button').addEventListener('click',close);
+   document.addEventListener('keydown',ev=>{ if(ev.key==='Escape' && !box.hidden) close(); });
+   document.addEventListener('click',ev=>{ if(!box.hidden && !box.contains(ev.target) && !ev.target.closest('[data-time-trigger]')) box.hidden=true; });
+  }
+  box._trigger=trigger; box.querySelector('p').textContent=msg; box.hidden=false; box.querySelector('button').focus();
+ }
 })();
 
 /* （反應排行與首頁小排行的連動，見檔案最後面） */
@@ -323,9 +348,9 @@ if (faqForm) {
  f.addEventListener('submit',e=>{
   e.preventDefault();
   const u=document.getElementById('forgot-username').value.trim(), m=document.getElementById('forgot-email').value.trim();
-  if(!u||!m){ n.textContent='請把帳號和電子郵件都填寫完整。'; return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ n.textContent='電子郵件的格式好像不太對，請再檢查一次。'; return; }
-  n.textContent='已收到！如果帳號與電子郵件相符，我們會寄出重設密碼的信件。（展示版：尚未連接寄信功能）';
+  if(!u||!m){ setNotice(n,'請把帳號和電子郵件都填寫完整。','error'); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ setNotice(n,'電子郵件的格式好像不太對，請再檢查一次。','error'); return; }
+  setNotice(n,'已收到！如果帳號與電子郵件相符，我們會寄出重設密碼的信件。（展示版：尚未連接寄信功能）','success');
  });
 })();
 
@@ -425,11 +450,11 @@ if (faqForm) {
 // 檔名請與實際的 html 檔名一致；日期格式 年-月-日。
 const ARTICLE_DATES={
  'articles.html':'2026-10-10',
- 'articles - 熱門文章2.html':'2026-12-08',
- 'articles - 熱門文章3.html':'2026-12-08',
- 'articles - 熱門文章4.html':'2026-12-08',
- 'articles - 熱門文章5.html':'2026-12-08',
- 'articles - 熱門文章6.html':'2026-12-08'
+ 'articles-hot-2.html':'2026-12-08',
+ 'articles-hot-3.html':'2026-12-08',
+ 'articles-hot-4.html':'2026-12-08',
+ 'articles-hot-5.html':'2026-12-08',
+ 'articles-hot-6.html':'2026-12-08'
 };
 (function articleDates(){
  const keyOf=(u)=>{ try{ return decodeURIComponent(String(u).split('#')[0].split('?')[0].split('/').pop()); }catch(e){ return ''; } };

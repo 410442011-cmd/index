@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="靈感方塊－每天輕鬆動動腦，讓反應力與專注力持續進步。">
   <title>留言板｜靈感方塊</title>
-  <link rel="stylesheet" href="style.css?v=20261209c">
+  <link rel="stylesheet" href="style.css?v=20261212a">
 </head>
 <body>
 <header class="site-header">
@@ -14,7 +14,7 @@
       <span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>靈感方塊</span>
     </a>
     <button class="menu-toggle" aria-label="開啟選單" aria-expanded="false">☰</button>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="主導覽">
       <a href="index.html" ><img class="nav-icon" src="assets/icons/nav/home.svg" alt="">首頁</a>
       <a href="games.html" ><img class="nav-icon" src="assets/icons/nav/game-console.svg" alt="">遊戲區</a>
       <a href="records.html" data-member-only="records"><img class="nav-icon" src="assets/icons/nav/book-open.svg" alt="">成績紀錄</a>
@@ -29,7 +29,7 @@
 
 <main class="page-main">
   <section class="message-hero"><div class="container message-hero-inner"><img src="assets/characters/grandma-tablet-happy.webp" alt="奶奶與大腦夥伴"><div><span class="eyebrow">LET'S SHARE</span><h1>留言板</h1><p>留下你的遊戲心得，和大家一起分享快樂！</p></div></div></section>
-  <section class="container message-area"><div class="write-message"><h2>✎ 留下你的遊戲心得！</h2><div class="message-gate" id="message-gate"><span>🔒 登入後才能留言喔！</span><a class="btn btn-small btn-pink" href="login.html?next=message.html">會員登入</a><button class="btn btn-small btn-outline" id="gate-guest" type="button">訪客登入</button></div><textarea id="message-input" placeholder="請先登入，才能留言" data-ok-placeholder="今天玩了什麼遊戲？有什麼想分享的呢？" disabled></textarea><div class="write-actions"><small>友善交流，讓留言充滿鼓勵。</small><button class="btn btn-pink" id="send-message" type="button" disabled>送出留言　➤</button></div></div>
+  <section class="container message-area"><div class="write-message"><h2>✎ 留下你的遊戲心得！</h2><div class="message-gate" id="message-gate"><span>🔒 登入後才能留言喔！</span><a class="btn btn-small btn-pink" href="login.html?next=message.html">會員登入</a><button class="btn btn-small btn-outline" id="gate-guest" type="button">訪客登入</button></div><textarea id="message-input" aria-label="留言內容" placeholder="請先登入，才能留言" data-ok-placeholder="今天玩了什麼遊戲？有什麼想分享的呢？" disabled></textarea><div class="write-actions"><small>友善交流，讓留言充滿鼓勵。</small><button class="btn btn-pink" id="send-message" type="button" disabled>送出留言　➤</button></div></div>
     <p id="message-notice" class="form-notice" role="status"></p><div class="comments-title"><h2>玩家留言</h2><span>最新留言</span></div>
     <div id="comment-list" class="comment-list" aria-live="polite"></div>
   </section>
@@ -41,7 +41,7 @@
     <small>© 2026 靈感方塊　讓每天的練習都充滿樂趣</small>
   </div>
 </footer>
-<a class="help-float" href="message.html" aria-label="問問題">?</a>
-<script src="script.js?v=20261209c"></script>
+<a class="help-float" href="faq.html" aria-label="問問題">?</a>
+<script src="script.js?v=20261212a"></script>
 </body>
 </html>
